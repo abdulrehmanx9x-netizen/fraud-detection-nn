@@ -35,7 +35,7 @@ Run on the real dataset (284,807 transactions, 492 frauds = 0.17%), 20 epochs, C
 - The weighted MLP is only slightly better than the logistic regression baseline. With just 98 test frauds, a difference this small is within noise, so I would not claim the neural net is better.
 - The unsupervised autoencoder is clearly weaker than the supervised models, as expected: it never sees a fraud example during training.
 - "Best F1" picks the optimal threshold on the test set, so it is optimistic. In production, choose the threshold on a validation set using a cost matrix.
-- Data is loaded from OpenML (`fetch_openml(data_id=1597)`), no Kaggle login needed.
+- `train.py` reads a local CSV (`--data data/creditcard.csv`). The same dataset is also on OpenML (`fetch_openml(data_id=1597)`), which needs no Kaggle login; save it as a CSV with the label column named `Class`.
 
 ## Ideas to extend
 Threshold selection from a cost matrix, SMOTE vs class weights, focal loss, probability calibration, SHAP explanations.
